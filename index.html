@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>#3 反思實踐者的跨界策展館｜張心瑜 Hsin-Yu Chang</title>
+  <meta name="claude:search" content="一個互動式個人線上策展網站，分成六個展間：生命地圖、籃球戰術動畫板、反思實踐情境模擬、麻將風人生風險桌遊、貓咪咖啡廳圖鑑與友情問答小遊戲。訪客可切換觀看視角、播放戰術、試玩牌桌、篩選咖啡廳並收集護照印章。類似數位作品集與線上博物館。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Museum Top Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">#3</span>
+        <span class="brand-text">
+          <strong>張心瑜</strong>
+          <small>REFLECTIVE PRACTITIONER MUSEUM</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="展間導覽">
+        <a href="#room-journey">01 生命地圖</a>
+        <a href="#room-court">02 球場戰術</a>
+        <a href="#room-reflection">03 高地與泥沼</a>
+        <a href="#room-game">04 南風桌遊</a>
+        <a href="#room-cats">05 貓咖圖鑑</a>
+        <a href="#room-quiz">06 友情考驗</a>
+        <a href="#room-winter">07 新動態</a>
+      </nav>
+      <button id="passportToggleBtn" class="passport-pill" type="button" aria-haspopup="dialog">
+        <span class="passport-icon">✦</span>
+        <span>策展護照</span>
+        <strong id="passportCount">0/6</strong>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO EXHIBITION HALL -->
+    <section class="hero-hall">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>ONLINE PERSONAL EXHIBITION · 2026 CURATED EDITION</span>
+          </div>
+          <h1 class="hero-title">
+            從琴鍵、小巨蛋球場<br />
+            到<span class="accent-underline">社工實務現場</span>
+          </h1>
+          <p class="hero-subtitle">
+            政治大學社會工作研究所碩一 × 中等師培生 × 東吳女籃 #3 二連霸冠軍成員。<br />
+            在 <strong>Donald Schön 的「高地與泥沼」</strong> 之間學習行動中反思，也把長照、保險與教育做成每個人都玩得來的溫暖互動。
+          </p>
+
+          <!-- Interactive 4-Lens Perspective Switcher -->
+          <div class="lens-panel" aria-label="切換觀看視角">
+            <div class="lens-label">切換策展觀看視角 · SWITCH CURATORIAL LENS</div>
+            <div class="lens-tabs" role="tablist">
+              <button class="lens-tab active" data-lens="basketball" role="tab" aria-selected="true">🏀 小巨蛋 #3 球員</button>
+              <button class="lens-tab" data-lens="socialwork" role="tab" aria-selected="false">🧭 反思實踐社工</button>
+              <button class="lens-tab" data-lens="creator" role="tab" aria-selected="false">🀄 社會創新設計者</button>
+              <button class="lens-tab" data-lens="lifestyle" role="tab" aria-selected="false">🐱 論文×貓咖生活家</button>
+            </div>
+            <div id="lensCard" class="lens-card">
+              <blockquote id="lensQuote"></blockquote>
+              <div class="lens-meta">
+                <span id="lensTag" class="lens-tag"></span>
+                <a id="lensJump" href="#room-court" class="lens-jump">前往對應展間 →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-num">2×</span>
+              <span class="metric-label">UBA 一般組小巨蛋冠軍<br />東吳女籃 #3</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-num">6+</span>
+              <span class="metric-label">跨領域專業證照<br />長照・體適能・飲調</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-num">104</span>
+              <span class="metric-label">《南風門清一摸山》<br />原創跨世代桌遊牌組</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-num">26</span>
+              <span class="metric-label">大台北貓咪咖啡廳<br />不限時寫論文圖鑑</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="hero-main-frame">
+            <img src="./assets/photos/champ_0195.jpg" alt="張心瑜於 2026 年 4 月 17 日台北小巨蛋東吳女籃冠軍賽現場中心笑容" />
+            <figcaption>
+              <span class="cap-badge">TAIPEI ARENA · 2026.04.17</span>
+              <span>114 學年度 UBA 一般女生組全國冠軍｜東吳女籃 #3 張心瑜</span>
+            </figcaption>
+          </figure>
+          <div class="hero-portrait-card">
+            <img src="./assets/photos/nccu_7764.jpg" alt="張心瑜個人頭像" />
+            <div>
+              <strong>張心瑜 Hsin-Yu Chang</strong>
+              <p>國立政治大學社工所碩一 · 師培生</p>
+              <span class="status-chip">展望 2027 澳洲 LCSA 海外實習</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOM 01: LIFE SCALE & STORY ATLAS -->
+    <section id="room-journey" class="room-section">
+      <div class="section-header">
+        <span class="room-number">ROOM 01</span>
+        <div>
+          <h2>生命音階與跨界地圖</h2>
+          <p>從東勢國小音樂班的琴聲、單親媽媽身教帶來的韌性，一路走向東吳社工、高雄社會局、政大研究所與 2027 澳洲實習藍圖。</p>
+        </div>
+      </div>
+
+      <div class="atlas-layout">
+        <!-- Interactive SVG Taiwan -> Australia Map -->
+        <div class="atlas-map-card">
+          <div class="atlas-map-header">
+            <span class="mono-tag">STORY ATLAS · 2012 — 2027</span>
+            <span class="hint-text">點擊地圖座標點或右側章節切換旅程</span>
+          </div>
+          <svg id="journeySvg" viewBox="0 0 460 520" class="atlas-svg" role="img" aria-label="張心瑜台灣至澳洲求學與實習地圖">
+            <defs>
+              <linearGradient id="seaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#EEF3F0" />
+                <stop offset="100%" stop-color="#E5ECE9" />
+              </linearGradient>
+              <linearGradient id="routeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#C83E37" />
+                <stop offset="65%" stop-color="#C59B42" />
+                <stop offset="100%" stop-color="#2D6A4F" />
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="460" height="520" rx="18" fill="url(#seaGrad)" />
+            <!-- Subtle topographic grid -->
+            <g stroke="#CBD8D2" stroke-width="1" stroke-dasharray="4 6" opacity="0.7">
+              <line x1="0" y1="100" x2="460" y2="100" />
+              <line x1="0" y1="200" x2="460" y2="200" />
+              <line x1="0" y1="300" x2="460" y2="300" />
+              <line x1="0" y1="400" x2="460" y2="400" />
+              <line x1="120" y1="0" x2="120" y2="520" />
+              <line x1="240" y1="0" x2="240" y2="520" />
+              <line x1="360" y1="0" x2="360" y2="520" />
+            </g>
+
+            <!-- Stylized Taiwan Silhouette -->
+            <path d="M235,54 C264,58 292,82 296,112 C300,144 282,186 268,236 C254,284 238,334 214,368 C196,386 174,380 164,352 C152,318 148,266 156,216 C164,166 184,116 206,78 C216,62 224,52 235,54 Z"
+                  fill="#FAF6F0" stroke="#A6B8AF" stroke-width="2.5" />
+            <!-- Mountain ridge line inside Taiwan -->
+            <path d="M242,96 C236,144 226,192 214,242 C205,278 197,310 192,336" fill="none" stroke="#D9D0C3" stroke-width="2" stroke-dasharray="5 5" />
+
+            <!-- Compass & Australia Horizon Corner -->
+            <g transform="translate(328, 396)">
+              <path d="M18,40 C26,18 58,8 84,18 C102,26 112,48 104,70 C96,88 74,98 48,94 C26,90 12,68 18,40 Z"
+                    fill="#F4EDE1" stroke="#C59B42" stroke-width="2" stroke-dasharray="5 3" />
+              <text x="61" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#8A6922">AUSTRALIA</text>
+              <text x="61" y="70" text-anchor="middle" font-size="9.5" fill="#6D5A36">NSW · LCSA 2027</text>
+            </g>
+
+            <!-- Curved Journey Route -->
+            <path id="journeyPath"
+                  d="M214,174 Q190,180 185,198 Q174,218 178,238 Q208,162 248,88 Q226,220 184,344 Q244,216 260,114 Q326,260 374,432"
+                  fill="none" stroke="url(#routeGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6" opacity="0.85" />
+
+            <!-- Station Nodes (Interactive) -->
+            <g id="mapNodes"></g>
+          </svg>
+        </div>
+
+        <!-- Station Details & Selector -->
+        <div class="atlas-detail-panel">
+          <div id="stationPills" class="station-pills" role="tablist"></div>
+          <article id="stationContent" class="station-card"></article>
+
+          <!-- Filterable Credentials & Badges -->
+          <div class="credentials-box">
+            <div class="cred-head">
+              <div>
+                <h3>斜槓裝備與實務證照牆</h3>
+                <p>媽媽身教鼓勵「持續考證照、跨領域進修」，把每段打工與學習都化作助人現場的底氣。</p>
+              </div>
+              <div class="cred-filters" id="credFilters">
+                <button class="chip active" data-cat="all">全部</button>
+                <button class="chip" data-cat="care">長照健康</button>
+                <button class="chip" data-cat="lead">行政領導</button>
+                <button class="chip" data-cat="skill">語言與技藝</button>
+              </div>
+            </div>
+            <div id="credGrid" class="cred-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOM 02: TAIPEI ARENA #3 & NCCU BASKETBALL PLAYBOOK -->
+    <section id="room-court" class="room-section room-alt">
+      <div class="section-header">
+        <span class="room-number">ROOM 02</span>
+        <div>
+          <h2>小巨蛋 #3 與政大女籃戰術室</h2>
+          <p>籃球場就是最即時的「行動中反思」現場——從東吳女籃 UBA 一般組小巨蛋二連霸，到政大校女籃每週練球的手繪戰術筆記。</p>
+        </div>
+      </div>
+
+      <!-- Interactive Playbook Board -->
+      <div class="playbook-wrap">
+        <div class="playbook-controls">
+          <div class="playbook-header">
+            <span class="mono-tag">NCCU VARSITY PLAYBOOK · 2026 練球日誌</span>
+            <h3>互動戰術動畫板</h3>
+            <p>直接還原 2026/09/21 與 2026/11/16 政大校女籃練球日誌中的真實戰術跑位，也可一鍵對照心瑜親筆手繪戰術圖。</p>
+          </div>
+          <div id="playTabs" class="play-tabs"></div>
+          <div id="playNotes" class="play-notes"></div>
+          <div class="play-actions">
+            <button id="playAnimBtn" class="btn-primary" type="button">▶ 播放戰術動畫</button>
+            <button id="stepAnimBtn" class="btn-outline" type="button">⏭ 下一步</button>
+            <button id="toggleHandBtn" class="btn-ghost" type="button">✏️ 看心瑜親筆戰術圖</button>
+          </div>
+        </div>
+
+        <div class="court-stage">
+          <!-- Animated SVG Court -->
+          <div id="svgCourtWrap" class="svg-court-wrap">
+            <svg id="basketballSvg" viewBox="0 0 420 500" class="court-svg" role="img" aria-label="互動籃球戰術板">
+              <!-- Hardwood court background -->
+              <rect x="10" y="10" width="400" height="480" rx="14" fill="#E3974F" stroke="#FFF8EE" stroke-width="3" />
+              <!-- Subtle court wood planks -->
+              <g opacity="0.1" stroke="#7A3E12" stroke-width="1">
+                <line x1="60" y1="10" x2="60" y2="490" />
+                <line x1="110" y1="10" x2="110" y2="490" />
+                <line x1="160" y1="10" x2="160" y2="490" />
+                <line x1="210" y1="10" x2="210" y2="490" />
+                <line x1="260" y1="10" x2="260" y2="490" />
+                <line x1="310" y1="10" x2="310" y2="490" />
+                <line x1="360" y1="10" x2="360" y2="490" />
+              </g>
+              <!-- Center line & circle -->
+              <line x1="10" y1="250" x2="410" y2="250" stroke="#FFF8EE" stroke-width="2.5" />
+              <circle cx="210" cy="250" r="42" fill="none" stroke="#FFF8EE" stroke-width="2.5" />
+              <circle cx="210" cy="250" r="10" fill="none" stroke="#FFF8EE" stroke-width="2" />
+              <!-- Top Paint & Basket -->
+              <rect x="150" y="10" width="120" height="122" fill="#3C7696" stroke="#FFF8EE" stroke-width="2.5" />
+              <path d="M150,132 A60,60 0 0,0 270,132" fill="none" stroke="#FFF8EE" stroke-width="2.5" stroke-dasharray="6 5" />
+              <path d="M62,10 L62,72 A150,150 0 0,0 358,72 L358,10" fill="none" stroke="#FFF8EE" stroke-width="2.5" />
+              <line x1="186" y1="26" x2="234" y2="26" stroke="#FFF8EE" stroke-width="3" />
+              <circle cx="210" cy="36" r="9" fill="none" stroke="#FFF8EE" stroke-width="2.5" />
+              <!-- Bottom Paint & Basket -->
+              <rect x="150" y="368" width="120" height="122" fill="#3C7696" stroke="#FFF8EE" stroke-width="2.5" />
+              <path d="M150,368 A60,60 0 0,1 270,368" fill="none" stroke="#FFF8EE" stroke-width="2.5" stroke-dasharray="6 5" />
+              <path d="M62,490 L62,428 A150,150 0 0,1 358,428 L358,490" fill="none" stroke="#FFF8EE" stroke-width="2.5" />
+              <line x1="186" y1="474" x2="234" y2="474" stroke="#FFF8EE" stroke-width="3" />
+              <circle cx="210" cy="464" r="9" fill="none" stroke="#FFF8EE" stroke-width="2.5" />
+              <!-- Dynamic pass & movement trails -->
+              <g id="playTrails"></g>
+              <!-- Dynamic players & ball -->
+              <g id="playPlayers"></g>
+            </svg>
+            <div class="court-step-bar">
+              <span id="courtStepBadge" class="step-badge">步驟 1 / 3</span>
+              <span id="courtStepDesc">準備開始</span>
+            </div>
+          </div>
+
+          <!-- Handwritten Tactical Board Comparison -->
+          <div id="handDrawnWrap" class="hand-drawn-wrap hidden">
+            <img src="./assets/photos/drill_2.jpg" alt="張心瑜政大女籃親筆手繪三人快攻戰術圖" />
+            <div class="hand-caption">
+              <strong>心瑜親筆戰術筆記（2026/09/21 政大校女籃）</strong>
+              <p>「全力跑開 → 回頭接球 → 罰球延伸線接、勿倒退背對球跑 → 站好再傳、護好球、面框轉左腳軸心腳！」</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Curated Authentic Photo Gallery -->
+      <div class="gallery-block">
+        <div class="gallery-head">
+          <h3>真實影像策展牆（點擊照片可全螢幕瀏覽）</h3>
+          <span class="mono-tag">7 CURATED MOMENTS · 2026 ARCHIVE</span>
+        </div>
+        <div id="photoGallery" class="photo-gallery"></div>
+      </div>
+    </section>
+
+    <!-- ROOM 03: HIGH GROUND & SWAMPY LOWLAND (SCHÖN LAB) -->
+    <section id="room-reflection" class="room-section">
+      <div class="section-header">
+        <span class="room-number">ROOM 03</span>
+        <div>
+          <h2>高地與泥沼：反思實踐互動實驗室</h2>
+          <p>源自心瑜的碩士研究核心——以 Donald Schön 反思實踐者理論、Bandura 自我效能與 Hochschild 情緒勞動，探索社工如何在真實現場建立「專業連貫感」。</p>
+        </div>
+      </div>
+
+      <div class="reflection-layout">
+        <!-- Theory Overview + Live SoC Meters -->
+        <aside class="theory-card">
+          <span class="mono-tag">SCHÖN (1983) × ANTONOVSKY (1987)</span>
+          <h3>從「技術理性高地」走入「實務泥沼」</h3>
+          <p class="theory-desc">
+            大學課堂與證照標準常將學生訓練於乾淨的<strong>高地</strong>；但長照機構與公部門社工科最核心的人類處境，全都發生在充滿不確定與價值拉扯的<strong>低濕泥沼</strong>。唯有啟動<strong>行動中反思</strong>與<strong>行動後反思</strong>，才能把實務震撼轉化為真正的準備度。
+          </p>
+
+          <div class="soc-panel">
+            <h4>即時專業連貫感儀表（Sense of Coherence）</h4>
+            <div class="meter-row">
+              <div class="meter-label"><span>可理解性 Comprehensibility</span><strong id="socVal1">45%</strong></div>
+              <div class="meter-track"><div id="socBar1" class="meter-fill" style="width:45%"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-label"><span>可管理性 Manageability</span><strong id="socVal2">40%</strong></div>
+              <div class="meter-track"><div id="socBar2" class="meter-fill fill-gold" style="width:40%"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-label"><span>意義性 Meaningfulness</span><strong id="socVal3">55%</strong></div>
+              <div class="meter-track"><div id="socBar3" class="meter-fill fill-sage" style="width:55%"></div></div>
+            </div>
+          </div>
+
+          <div class="research-chips">
+            <div class="r-chip">
+              <strong>大學研究計畫</strong>
+              <span>《「我能勝任嗎？」：長照機構社工之自我效能與情緒勞動探究》</span>
+            </div>
+            <div class="r-chip">
+              <strong>碩班研究脈絡</strong>
+              <span>《社工實務準備度與 Schön 反思實踐者理論》（詮釋現象學取向 IPA）</span>
+            </div>
+            <div class="r-chip">
+              <strong>跨場域實習歷練</strong>
+              <span>私立長照機構 × 114 高雄市政府社會局社會工作科</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Interactive 3-Dilemma Simulator -->
+        <div class="sim-card">
+          <div class="sim-top">
+            <span class="mono-tag">INTERACTIVE PRACTICE LAB</span>
+            <div id="simTabs" class="sim-tabs"></div>
+          </div>
+          <div id="simBody" class="sim-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOM 04: INTERGENERATIONAL CO-CREATION (NANFENG MAHJONG + VIBE CODING) -->
+    <section id="room-game" class="room-section room-alt">
+      <div class="section-header">
+        <span class="room-number">ROOM 04</span>
+        <div>
+          <h2>跨世代共創工坊：《南風門清一摸山》與 Vibe Coding</h2>
+          <p>「保險知識本身不難，難的是開口。」把麻將的摸牌手感與三代同桌情懷，轉化成不計分、不下注的人生風險對話桌遊，直接在此試玩迷你體驗版！</p>
+        </div>
+      </div>
+
+      <div class="game-showcase-grid">
+        <!-- Playable Mini Mahjong Card Game -->
+        <div id="mahjongTable" class="mahjong-table">
+          <div class="table-top-bar">
+            <div>
+              <span class="mono-tag light">115 南山創意提案決賽作品 · 門清一摸三</span>
+              <h3>🀄 迷你互動牌桌：人生風險不放槍</h3>
+            </div>
+            <label class="elder-toggle">
+              <input type="checkbox" id="elderModeCheck" />
+              <span class="toggle-slider"></span>
+              <span class="toggle-label">長輩友善模式（大字＋白話）</span>
+            </label>
+          </div>
+
+          <p id="gameGuideText" class="game-guide">
+            玩法：依序選出 <strong>1 張情境牌（紅）＋ 1 張行動牌（綠）＋ 1 張保險牌（藍）</strong> 湊成合理的人生風險規劃組！完成 <strong>3 組不同保險</strong> 並自動湊齊黃金 <strong>「南・山」對子</strong> 即可門清胡牌！
+          </p>
+
+          <!-- Progress Slots -->
+          <div class="hu-progress">
+            <div class="hu-slot" id="slot0"><span>第 1 組</span><small>待湊組</small></div>
+            <div class="hu-slot" id="slot1"><span>第 2 組</span><small>待湊組</small></div>
+            <div class="hu-slot" id="slot2"><span>第 3 組</span><small>待湊組</small></div>
+            <div class="hu-slot slot-gold" id="slotPair"><span>南・山</span><small>黃金對子</small></div>
+          </div>
+
+          <!-- Active Card Selection Trays -->
+          <div class="card-trays">
+            <div class="tray">
+              <div class="tray-title red">① 情境牌（人生風險）</div>
+              <div id="trayScenario" class="tile-row"></div>
+            </div>
+            <div class="tray">
+              <div class="tray-title green">② 行動牌（平時先準備）</div>
+              <div id="trayAction" class="tile-row"></div>
+            </div>
+            <div class="tray">
+              <div class="tray-title blue">③ 保險牌（保障概念・三組須不同）</div>
+              <div id="trayInsurance" class="tile-row"></div>
+            </div>
+          </div>
+
+          <!-- Sentence Preview & Submit -->
+          <div class="combo-bar">
+            <div id="comboSentence" class="combo-sentence">
+              請各點選 1 張紅、綠、藍牌，說出你的風險規劃句：「遇到＿＿，先＿＿，再用＿＿保障」
+            </div>
+            <div class="combo-btns">
+              <button id="checkComboBtn" class="btn-gold" type="button">檢驗搭配並出牌</button>
+              <button id="resetGameBtn" class="btn-table-ghost" type="button">重新洗牌</button>
+            </div>
+          </div>
+
+          <div id="gameFeedback" class="game-feedback" aria-live="polite"></div>
+        </div>
+
+        <!-- Real Pilot Data + Companion Projects -->
+        <aside class="project-sidebar">
+          <div class="pilot-card">
+            <span class="mono-tag">REAL PILOT DATA · 2026/11/19–11/21</span>
+            <h4>決賽前導驗證真實數據</h4>
+            <div class="pilot-stats">
+              <div><strong>31 位</strong><span>3 天實際上桌玩家</span></div>
+              <div><strong>45 局</strong><span>開局次數（完賽 38 局）</span></div>
+              <div><strong>90%</strong><span>保險知識題答對率</span></div>
+              <div><strong>+0.71</strong><span>自評了解度提升（90% 想行動）</span></div>
+            </div>
+            <p class="pilot-insight">
+              <strong>關鍵實證發現：</strong>65 歲以上線上主動填答為 0 人、長輩模式完賽率偏低 → 反而印證「<strong>實體牌桌＋子孫陪玩</strong>」才是走進社區據點與長照機構的核心解方！
+            </p>
+            <a class="btn-outline full-btn" href="https://stalwart-gecko-68ce07.netlify.app" target="_blank" rel="noopener">
+              開啟完整線上試玩版（Netlify）↗
+            </a>
+          </div>
+
+          <div class="vibe-card">
+            <span class="mono-tag">師培 × 教學媒體與運用 · VIBE CODING</span>
+            <h4>英文學測刷題 Agent</h4>
+            <p>
+              與跨系師培夥伴以「鷹架教學（Scaffolding）」與精熟學習理念打造高中英文學習夥伴：先練 Level 3 核心單字達 70%，再挑戰 110–115 學測五大題型，搭配 Web Speech API 朗讀與錯兩次弱點提示卡。
+            </p>
+            <p class="vibe-quote">「Vibe coding 讓不會寫程式的師培生也能把教學點子做成工具，但關鍵仍在老師的專業把關。」</p>
+            <a class="btn-ghost full-btn" href="https://sites.google.com/view/gsatagent-7000/full-page-embed" target="_blank" rel="noopener">
+              查看小組作品頁 ↗
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ROOM 05: TAIPEI & NEW TAIPEI CAT CAFE POCKET ATLAS -->
+    <section id="room-cats" class="room-section">
+      <div class="section-header">
+        <span class="room-number">ROOM 05</span>
+        <div>
+          <h2>大台北「寫論文 × 擼貓」口袋圖鑑</h2>
+          <p>收錄心瑜在 Threads 蒐集整理的 26 間大台北貓咪咖啡廳與中途據點（主打免費 Wi-Fi、插座、不限時），支援篩選、踩點打勾與隨機抽籤！</p>
+        </div>
+      </div>
+
+      <div class="cat-toolbar">
+        <div class="cat-search-row">
+          <input id="catSearch" type="search" placeholder="搜尋店名、行政區、黑貓、中途、I 人…" />
+          <button id="catSpinBtn" class="btn-primary" type="button">🎲 今天去哪間寫論文配貓？</button>
+        </div>
+        <div class="cat-filter-row">
+          <div id="catDistrictFilters" class="filter-group"></div>
+          <div id="catTagFilters" class="filter-group"></div>
+        </div>
+        <div class="cat-status-bar">
+          <span id="catCountText">顯示 26 間口袋名單</span>
+          <span id="catVisitedText" class="visited-pill">已踩點：0 / 26</span>
+        </div>
+      </div>
+
+      <!-- Random Draw Result Banner -->
+      <div id="catSpinResult" class="cat-spin-result hidden"></div>
+
+      <!-- Cafe Cards Grid -->
+      <div id="catGrid" class="cat-grid"></div>
+    </section>
+
+    <!-- ROOM 06: FRIENDSHIP QUIZ MINI-GAME -->
+    <section id="room-quiz" class="room-section room-alt">
+      <div class="section-header">
+        <span class="room-number">ROOM 06</span>
+        <div>
+          <h2>友情大考驗：你有多懂 #3 張心瑜？</h2>
+          <p>逛完五大展間還不夠！快來挑戰 5 題根據心瑜真實經歷出的精選選擇題，依答對題數分成五個等級，領取你的專屬友情稱號證書！</p>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="quiz-card" id="friendshipQuizCard">
+          <div class="quiz-head-bar">
+            <span id="quizProgressBadge" class="mono-tag">QUESTION 1 / 5</span>
+            <span id="quizBestRecord" class="quiz-best-pill">尚未挑戰</span>
+          </div>
+          <div class="quiz-progress-track">
+            <div id="quizProgressFill" class="quiz-progress-fill" style="width: 20%"></div>
+          </div>
+          <div id="quizBody"></div>
+        </div>
+
+        <aside class="quiz-ladder-card">
+          <span class="mono-tag">5-TIER FRIENDSHIP TITLES · 五級稱號總覽</span>
+          <h3>答對題數與稱號對照表</h3>
+          <p class="ladder-sub">完成 5 題測驗即可解鎖對應等級徽章，並為策展護照蓋上「🤝 友情檢定官」印章！</p>
+          <div id="quizTierLadder" class="tier-ladder"></div>
+        </aside>
+      </div>
+    </section>
+    <!-- ROOM 07: WINTER 2026 UPDATES -->
+    <section id="room-winter" class="room-section">
+      <div class="section-header">
+        <span class="room-number">ROOM 07</span>
+        <div>
+          <h2>冬季新動態：2026 年 12 月</h2>
+          <p>期末週也沒停下來——穿上政大女籃球衣打完大專盃預賽、把實習研究計畫搬上講台，還在爬山途中被朋友抓去跳了一支舞。</p>
+        </div>
+      </div>
+
+      <div class="winter-grid">
+        <article class="winter-card ws-card">
+          <span class="mono-tag">115 大專盃 · 一般女子組預賽</span>
+          <h3>預賽 3 勝 1 敗，晉級複賽</h3>
+          <p class="ws-lead">碩一加入政大校女籃的第一個大專盃。四天連打四場，前三場全勝，最終戰對上衛冕軍東吳吞下首敗，球隊預賽後喊出「我們複賽見！」</p>
+          <div class="ws-summary">
+            <div><strong>3–1</strong><span>預賽戰績</span></div>
+            <div><strong>223</strong><span>四場總得分</span></div>
+            <div><strong>+45</strong><span>單場最大分差</span></div>
+          </div>
+          <ol class="ws-games">
+            <li class="ws-game">
+              <div class="ws-game-top"><span class="ws-date">12/6</span><strong>vs 慈濟大學</strong><span class="ws-result">勝</span></div>
+              <div class="ws-bars">
+                <div class="ws-bar ws-us" style="width:100%"><span>政大 88</span></div>
+                <div class="ws-bar ws-them" style="width:49%"><span>慈濟 43</span></div>
+              </div>
+              <p>開局靠抄截與快攻拉開分差，全隊每個人都有得分。</p>
+            </li>
+            <li class="ws-game">
+              <div class="ws-game-top"><span class="ws-date">12/7</span><strong>vs 輔仁大學</strong><span class="ws-result">勝</span></div>
+              <div class="ws-bars">
+                <div class="ws-bar ws-us" style="width:52%"><span>政大 46</span></div>
+                <div class="ws-bar ws-them" style="width:34%"><span>輔仁 30</span></div>
+              </div>
+              <p>首節就有球員陷入犯規麻煩，全隊從防守和籃板穩住，靠切入逐步拉開。</p>
+            </li>
+            <li class="ws-game">
+              <div class="ws-game-top"><span class="ws-date">12/8</span><strong>vs 臺北大學</strong><span class="ws-result">勝</span></div>
+              <div class="ws-bars">
+                <div class="ws-bar ws-us" style="width:58%"><span>政大 51</span></div>
+                <div class="ws-bar ws-them" style="width:49%"><span>臺北 43</span></div>
+              </div>
+              <p>外線與中距離火力先拉開，北大一度追近，政大以防守帶動進攻守住勝利。</p>
+            </li>
+            <li class="ws-game ws-loss">
+              <div class="ws-game-top"><span class="ws-date">12/9</span><strong>vs 東吳大學</strong><span class="ws-result">敗</span></div>
+              <div class="ws-bars">
+                <div class="ws-bar ws-us" style="width:43%"><span>政大 38</span></div>
+                <div class="ws-bar ws-them" style="width:69%"><span>東吳 61</span></div>
+              </div>
+              <p>預賽最終戰碰上衛冕軍，政大開局領先，東吳暫停後以防守加壓和快攻逆轉。</p>
+            </li>
+          </ol>
+          <div class="ws-note">
+            <strong>場邊的反思實踐</strong>
+            <p>每場賽後，隊上都會把直播影片逐段標上時間碼寫成檢討：回防要有安全員、弱邊記得縮中、拿到籃板前先卡位，再附上隔天對手的情蒐。這正是 Room 03 談的「行動後反思」，只是場地從機構換成了球場。</p>
+          </div>
+          <p class="ws-src">比分與戰況整理自政大校女籃官方 Instagram（@nccu_wbt）賽後貼文。</p>
+        </article>
+
+        <div class="winter-side">
+          <article class="winter-card wr-card">
+            <span class="mono-tag">研究法 · 12/14 研究計畫報告</span>
+            <h3>從實習手冊到實習現場</h3>
+            <p>雙北地區社工系學生實習反思實踐之混合研究。從一個問題出發：實習生在現場「卡住」的那一刻，是怎麼覺察、處理情緒、調整做法的？</p>
+            <ul class="wr-facts">
+              <li><strong>7 / 7</strong><span>雙北七校手冊都提到自我覺察與反思</span></li>
+              <li><strong>3 / 7</strong><span>手冊或系網附上週誌格式與範本</span></li>
+              <li><strong>4 階段</strong><span>手冊分析 → 問卷 → 訪談與週誌 → 整合</span></li>
+            </ul>
+            <p class="wr-quote">報告的觀察：七校都提到反思，卻很少說明怎麼反思。因此這份研究以「當下調適」為核心，同時納入情緒與自我覺察。</p>
+          </article>
+
+          <article class="winter-card wh-card">
+            <span class="mono-tag">IG Reels · 12 月</span>
+            <h3>爬山爬到一半，被抓來跳舞</h3>
+            <p>和 210 的朋友們上山，爬到一半就被拉去拍了一支舞。心瑜在留言區的自我評價是「跳錯三十次」，朋友回她：「跳得很好」。</p>
+            <p class="wh-tag">課業、球隊、研究之外，也記得留時間給重要的人。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="brand">
+          <span class="brand-badge">#3</span>
+          <span class="brand-text">
+            <strong>張心瑜 Hsin-Yu Chang</strong>
+            <small>REFLECTIVE PRACTITIONER · ATHLETE · CREATOR</small>
+          </span>
+        </div>
+        <p class="footer-note">
+          本互動策展網站完全根據個人真實雲端文件、實習週誌、企劃簡報、練球日誌與精選相簿自主策展與實作，並已主動過濾聯絡電話、住址與金融文件等敏感隱私資訊。
+        </p>
+      </div>
+      <div class="footer-passport-summary">
+        <span>策展集章進度</span>
+        <strong id="footerStampText">0 / 6 枚印章</strong>
+        <button id="footerPassportBtn" class="btn-outline" type="button">打開策展護照</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightboxModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="照片全螢幕預覽">
+    <div class="modal-backdrop" data-close="lightbox"></div>
+    <div class="lightbox-dialog">
+      <button class="modal-close" data-close="lightbox" aria-label="關閉">✕</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption">
+        <div>
+          <span id="lightboxTag" class="mono-tag"></span>
+          <h4 id="lightboxTitle"></h4>
+          <p id="lightboxDesc"></p>
+        </div>
+        <div class="lightbox-nav">
+          <button id="lbPrev" class="btn-outline" type="button">← 上一張</button>
+          <button id="lbNext" class="btn-outline" type="button">下一張 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASSPORT MODAL -->
+  <div id="passportModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="策展集章護照">
+    <div class="modal-backdrop" data-close="passport"></div>
+    <div class="passport-dialog">
+      <button class="modal-close" data-close="passport" aria-label="關閉">✕</button>
+      <span class="mono-tag">EXHIBITION PASSPORT · 參觀集章護照</span>
+      <h3>張心瑜跨界策展館｜印章紀錄</h3>
+      <p class="passport-sub">在六個展間完成互動體驗即可蓋下專屬紀念章，集滿 6 枚解鎖榮譽策展夥伴徽章！</p>
+      <div id="passportGrid" class="passport-grid"></div>
+      <div id="passportBanner" class="passport-banner hidden">
+        🏆 恭喜集滿 6 枚策展印章！你已經完整走過從音樂班、小巨蛋 #3、反思社工、貓咪咖啡廳到友情大考驗的跨界宇宙！
+      </div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
