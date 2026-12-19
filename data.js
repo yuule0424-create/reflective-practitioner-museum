@@ -314,43 +314,43 @@ const PLAYBOOK_PLAYS = [
 
 const GALLERY_PHOTOS = [
   {
-    src: "./assets/photos/champ_0195.jpg",
+    src: "./champ_0195.jpg",
     tag: "2026.04.17 · TAIPEI ARENA",
     title: "小巨蛋冠軍時刻的燦爛笑容",
     desc: "114 學年度 UBA 一般女生組冠軍賽後，身著冠軍黑 T 與 #3 紅色球褲與東吳女籃隊友在台北小巨蛋歡呼。"
   },
   {
-    src: "./assets/photos/champ_0207.jpg",
+    src: "./champ_0207.jpg",
     tag: "2026.04.17 · CHAMPIONS",
     title: "114 UBA 一般女生組全國冠軍大合照",
     desc: "手舉冠軍布條與全體隊友、教練、後援會及師長合影，見證東吳女籃二連霸榮耀。"
   },
   {
-    src: "./assets/photos/champ_0197.jpg",
+    src: "./champ_0197.jpg",
     tag: "2026.04.17 · TEAM SCU",
     title: "紅黑東吳戰旗與擊拳瞬間",
     desc: "與隊友肩並肩向場邊加油團致敬，背後滿場粉紅應援團是最強的後盾。"
   },
   {
-    src: "./assets/photos/champ_0009.jpg",
+    src: "./champ_0009.jpg",
     tag: "2026.04.17 · SCOREBOARD #3",
     title: "登上台北小巨蛋大螢幕：#3 張心瑜",
     desc: "決賽開賽前熱身畫面，上方大螢幕清清楚楚寫著東吳大學 3 號張心瑜。"
   },
   {
-    src: "./assets/photos/award_2.jpg",
+    src: "./award_2.jpg",
     tag: "2026.05.29 · AWARD CEREMONY",
     title: "東吳大學運動代表隊後援會頒獎典禮",
     desc: "穿著 Back-to-Back Champions 冠軍衫上台接受體育優秀表揚。"
   },
   {
-    src: "./assets/photos/grad_1.jpg",
+    src: "./grad_1.jpg",
     tag: "2026.06.13 · GRADUATION",
     title: "東吳社工系 115 級小畢典",
     desc: "告別四年東吳大學社工系大家庭，帶著滿滿回憶邁向政大社工所新旅程。"
   },
   {
-    src: "./assets/photos/hehuan_2.jpg",
+    src: "./hehuan_2.jpg",
     tag: "2026.01.03 · HEHUANSHAN TRIP",
     title: "合歡山旅程 × 四格拍貼日常",
     desc: "卸下球衣與論文壓力，和好友戴著可愛髮箍在鏡頭前大笑的自在模樣。"
